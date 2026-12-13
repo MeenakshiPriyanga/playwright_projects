@@ -1,0 +1,53 @@
+def test_user_crud(
+    authenticated_api
+):
+    # CREATE
+
+    create_response = authenticated_api.post(
+        "/users",
+        data={
+            "name": "Priya",
+            "role": "Analyst"
+        }
+    )
+
+    assert create_response.status == 201
+
+    created_user = create_response.json()
+
+    user_id = created_user["id"]
+
+    # READ
+
+    get_response = authenticated_api.get(
+        f"/users/{user_id}"
+    )
+
+    assert get_response.status == 200
+
+    user = get_response.json()
+
+    assert user["name"] == "Priya"
+
+    # UPDATE
+
+    update_response = authenticated_api.patch(
+        f"/users/{user_id}",
+        data={
+            "role": "Manager"
+        }
+    )
+
+    assert update_response.status == 200
+
+    updated_user = update_response.json()
+
+    assert updated_user["role"] == "Manager"
+
+    # DELETE
+
+    delete_response = authenticated_api.delete(
+        f"/users/{user_id}"
+    )
+
+    assert delete_response.status == 204

@@ -1,0 +1,15 @@
+{
+    "environments": {
+        "dev": {
+            "base_url": "https://www.saucedemo.com"
+        },
+
+        "qa": {
+            "base_url": "https://www.saucedemo.com"
+        },
+
+        "uat": {
+            "base_url": "https://www.saucedemo.com"
+        }
+    }
+}

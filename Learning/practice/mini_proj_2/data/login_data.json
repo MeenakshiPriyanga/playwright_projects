@@ -1,0 +1,17 @@
+[
+  {
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "expected_url": "https://www.saucedemo.com/inventory.html"
+  },
+  {
+    "username": "locked_out_user",
+    "password": "secret_sauce",
+    "expected_url": "https://www.saucedemo.com/"
+  },
+  {
+    "username": "problem_user",
+    "password": "secret_sauce",
+    "expected_url": "https://www.saucedemo.com/inventory.html"
+  }
+]
